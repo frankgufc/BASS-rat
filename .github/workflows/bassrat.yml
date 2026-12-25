@@ -1,0 +1,14 @@
+name: Build Bass Rat
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S BassRat -B build -A x64
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v6
+        with:
+          name: BassRat-VST3-Windows
+          path: build/BassRat_artefacts/Release/VST3
+          if-no-files-found: error
